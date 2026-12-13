@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="RemoteControl — secure remote support dashboard">
+  <title>RemoteControl | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">◈</span>
+      <span>RemoteControl</span>
+    </a>
+    <span class="version">V2.0</span>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <p class="eyebrow">REMOTE ACCESS SYSTEM</p>
+      <h1>Boshqaruv paneli</h1>
+      <p class="muted">Qurilmalarni xavfsiz boshqarish markazi.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-heading">
+        <div>
+          <h2>Qurilma ulash</h2>
+          <p class="muted">Windows qurilmasiga ulanish so‘rovi yuboring.</p>
+        </div>
+        <span class="icon">🖥️</span>
+      </div>
+
+      <label for="deviceId">Qurilma ID</label>
+      <input
+        id="deviceId"
+        type="text"
+        placeholder="Masalan: PC-12345"
+        autocomplete="off"
+      >
+
+      <button id="connectBtn" type="button">
+        Ulanish so‘rovi yuborish
+      </button>
+
+      <p id="connectionStatus" class="status" aria-live="polite">
+        ● Server ulanmagan
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-heading">
+        <div>
+          <h2>Monitor</h2>
+          <p class="muted">Masofaviy ekran ko‘rinishi</p>
+        </div>
+        <span class="icon">🖥️</span>
+      </div>
+
+      <div class="screen" id="screen">
+        <div class="screen-placeholder">
+          <span class="screen-icon">▣</span>
+          <h3>Ekran mavjud emas</h3>
+          <p>Windows klient ulanmagan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Qurilma ma’lumotlari</h2>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span>Holat</span>
+          <strong id="deviceStatus">Offline</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Qurilma</span>
+          <strong id="deviceName">Noma’lum</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Tarmoq</span>
+          <strong id="networkStatus">Ulanmagan</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Xavfsizlik</span>
+          <strong>Faol</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Boshqaruv imkoniyatlari</h2>
+
+      <div class="control-grid">
+        <div class="control-item">
+          <span>🖱️</span>
+          <strong>Sichqoncha</strong>
+          <small>Ulanish kutilmoqda</small>
+        </div>
+
+        <div class="control-item">
+          <span>⌨️</span>
+          <strong>Klaviatura</strong>
+          <small>Ulanish kutilmoqda</small>
+        </div>
+
+        <div class="control-item">
+          <span>📺</span>
+          <strong>Ekran</strong>
+          <small>Ulanish kutilmoqda</small>
+        </div>
+
+        <div class="control-item">
+          <span>🔐</span>
+          <strong>Ruxsat</strong>
+          <small>Egasi roziligi kerak</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card security-card">
+      <h2>🔐 Xavfsizlik</h2>
+      <p class="muted">
+        Har bir boshqaruv sessiyasi kompyuter egasining
+        aniq roziligi bilan boshlanadi. Egasi istalgan
+        vaqtda sessiyani to‘xtata oladi.
+      </p>
+    </section>
+
+    <footer>
+      <p>RemoteControl © 2026</p>
+      <span>Secure Remote Support</span>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
