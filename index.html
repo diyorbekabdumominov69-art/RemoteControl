@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RemoteControl</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080810;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px;
+      border: 1px solid #7135ad;
+      border-radius: 20px;
+      background: #12101d;
+      box-shadow: 0 0 35px #7020aa22;
+    }
+    h1 { color: #bd83ff; margin-top: 0; }
+    p { color: #aaa2b8; }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    input {
+      background: #090811;
+      border: 1px solid #493263;
+      color: white;
+    }
+    button {
+      background: #8538c7;
+      border: none;
+      color: white;
+      font-weight: bold;
+    }
+    #status { color: #c49aff; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>RemoteControl</h1>
+    <p>Masofaviy boshqaruv paneli</p>
+
+    <input id="device" placeholder="Qurilma ID">
+    <button onclick="connect()">Ulanish so‘rovi</button>
+
+    <p id="status">Holat: Offline</p>
+    <p>Ulanish uchun kompyuter egasining roziligi talab qilinadi.</p>
+  </main>
+
+  <script>
+    function connect() {
+      const id = document.getElementById("device").value.trim();
+      document.getElementById("status").textContent =
+        id ? "Holat: Ulanish serveri hali sozlanmagan." :
+        "Qurilma ID kiriting.";
+    }
+  </script>
+</body>
+</html>
