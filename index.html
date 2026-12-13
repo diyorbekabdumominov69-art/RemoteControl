@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RemoteControl</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080810;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;border-bottom:1px solid #292037;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:21px;font-weight:800;color:#bd83ff}
+.version{font-size:11px;color:#9b8eaa}
+main{max-width:850px;margin:auto;padding:20px}
+h2{font-size:25px;margin:15px 0 5px}
+.muted{color:#9991a8;font-size:14px}
+.card{
+ background:#13111e;border:1px solid #302342;
+ border-radius:17px;padding:19px;margin-top:18px;
+}
+.card h3{margin-top:0}
+.status{color:#ffbd63;font-size:13px}
+input{
+ width:100%;padding:15px;margin:12px 0;
+ border:1px solid #48345e;border-radius:10px;
+ background:#090811;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:linear-gradient(100deg,#7135ad,#a34de5);
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;margin-top:8px;
+}
+button.secondary{background:#252033;border:1px solid #49345f}
+.screen{
+ min-height:190px;border:1px dashed #60427e;
+ border-radius:13px;background:#090811;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;color:#a99ab9;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+ padding:15px;background:#1b1728;border-radius:12px;
+ border:1px solid #342747;
+}
+.tile strong{display:block;margin-bottom:7px}
+footer{text-align:center;color:#766c83;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">◈ RemoteControl</div>
+  <div class="version">REMOTE ACCESS SYSTEM</div>
+ </div>
+ <div class="version">VERSION 2.0</div>
+</header>
+
+<main>
+ <h2>Boshqaruv paneli</h2>
+ <p class="muted">Qurilmalaringizni bitta joydan boshqaring.</p>
+
+ <section class="card">
+  <h3>🖥 Qurilma ulash</h3>
+  <p class="muted">Windows qurilmasining ID raqamini kiriting.</p>
+  <input id="device" placeholder="Qurilma ID">
+  <button onclick="requestConnection()">Ulanish so‘rovi</button>
+  <p class="status" id="status">● Server ulanmagan</p>
+ </section>
+
+ <section class="card">
+  <h3>Monitor</h3>
+  <div class="screen" id="screen">
+   <div>
+    <div style="font-size:35px">🖥️</div>
+    <p>Kompyuter ekrani hozircha mavjud emas</p>
+    <small>Avval Windows klient va server kerak.</small>
+   </div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h3>Boshqaruv</h3>
+  <div class="grid">
+   <div class="tile"><strong>🖱 Sichqoncha</strong><small class="muted">Ulanish kutilmoqda</small></div>
+   <div class="tile"><strong>⌨️ Klaviatura</strong><small class="muted">Ulanish kutilmoqda</small></div>
+   <div class="tile"><strong>📡 Tarmoq</strong><small class="muted">Offline</small></div>
+   <div class="tile"><strong>🔐 Xavfsizlik</strong><small class="muted">Rozilik talab qilinadi</small></div>
+  </div>
+  <button class="secondary" onclick="disconnect()">Uzish</button>
+ </section>
+
+ <footer>RemoteControl © 2026 · Secure Remote Support</footer>
+</main>
+
+<script>
+function requestConnection(){
+ const id=document.getElementById("device").value.trim();
+ const status=document.getElementById("status");
+ if(!id){
+  status.textContent="● Avval qurilma ID kiriting";
+  return;
+ }
+ status.textContent="● So‘rov tayyor, lekin server hali sozlanmagan.";
+}
+function disconnect(){
+ document.getElementById("status").textContent="● Ulanish yo‘q";
+}
+</script>
+</body>
+</html>
